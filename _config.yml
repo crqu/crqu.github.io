@@ -191,7 +191,7 @@ collections:
 announcements:
   enabled: true
   scrollable: false # no longer applicable: news rows render as a CSS grid, not a scrollable table
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  limit: 3 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
   enabled: true

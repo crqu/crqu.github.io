@@ -2,79 +2,92 @@
 layout: default
 ---
 <div class="post">
-  <article>
+  <article id="about">
     <div class="masthead">
       {% if page.profile.image %}
         {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
         <div class="masthead-photo">
           {%
             include figure.liquid loading="eager" path=profile_image_path class="masthead-img"
-            sizes="180px" alt="Chengrui Qu" cache_bust=true
+            sizes="(max-width: 600px) 104px, 180px" alt="Chengrui Qu" cache_bust=true
           %}
         </div>
       {% endif %}
 
-      <div class="masthead-body">
-        <h1 class="masthead-name">
-          {% if site.title == 'blank' %}
-            {{ site.first_name }}
-            {{ site.middle_name }}
-            {{ site.last_name }}
-          {% else %}
-            {{ site.title }}
-          {% endif %}
-        </h1>
-        <p class="masthead-role">{{ page.subtitle }}</p>
+      <h1 class="masthead-name">
+        {% if site.title == 'blank' %}
+          {{ site.first_name }}
+          {{ site.middle_name }}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+        {% if page.profile.nickname %}
+          <span class="nickname">({{ page.profile.nickname }})</span>
+        {% endif %}
+      </h1>
+      <p class="masthead-role">{{ page.subtitle }}</p>
+      <div class="masthead-bio">{{ page.profile.bio | markdownify }}</div>
 
-        <div class="masthead-links">
-          <a href="mailto:{{ site.email }}" title="Email" aria-label="Email">
-            <i class="fa-solid fa-envelope"></i>
+      <div class="masthead-links">
+        <a href="mailto:{{ site.email }}" title="Email" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        {% if site.scholar_userid %}
+          <a
+            href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+            title="Google Scholar"
+            aria-label="Google Scholar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="ai ai-google-scholar"></i>
           </a>
-          {% if site.scholar_userid %}
-            <a
-              href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
-              title="Google Scholar"
-              aria-label="Google Scholar"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="ai ai-google-scholar"></i>
-            </a>
-          {% endif %}
-          <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" title="CV" aria-label="CV">
-            <i class="fa-solid fa-file-lines"></i>
+        {% endif %}
+        <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" title="CV" aria-label="CV">
+          <i class="fa-solid fa-file-lines"></i>
+        </a>
+        {% if site.github_username %}
+          <a
+            href="https://github.com/{{ site.github_username }}"
+            title="GitHub"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-github"></i>
           </a>
-          {% if site.github_username %}
-            <a
-              href="https://github.com/{{ site.github_username }}"
-              title="GitHub"
-              aria-label="GitHub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="fa-brands fa-github"></i>
-            </a>
-          {% endif %}
-          {% if site.linkedin_username %}
-            <a
-              href="https://www.linkedin.com/in/{{ site.linkedin_username }}"
-              title="LinkedIn"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="fa-brands fa-linkedin"></i>
-            </a>
-          {% endif %}
-        </div>
+        {% endif %}
+        {% if site.linkedin_username %}
+          <a
+            href="https://www.linkedin.com/in/{{ site.linkedin_username }}"
+            title="LinkedIn"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+        {% endif %}
       </div>
     </div>
 
     {{ content }}
 
+    {% if page.talks %}
+      <h2 class="section-head" id="invited-talks">Invited Talks</h2>
+      <div class="entry-list talks">
+        {% for talk in page.talks %}
+          <div class="entry-date">{{ talk.date }}</div>
+          <div class="entry-body">{{ talk.text | markdownify }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     {% if page.news and site.announcements.enabled %}
       <h2 class="section-head">
         <a href="{{ '/news/' | relative_url }}">News</a>
+        <a class="view-all" href="{{ '/news/' | relative_url }}" aria-label="View all news">View all →</a>
       </h2>
       {% include news.liquid limit=true %}
     {% endif %}

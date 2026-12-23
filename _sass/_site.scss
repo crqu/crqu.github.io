@@ -57,46 +57,81 @@ pre {
 }
 
 .masthead {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s5);
-  margin-top: var(--s7);
-  margin-bottom: var(--s8);
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-areas: "photo name" "photo role" "photo bio" "links bio";
+  column-gap: var(--s6);
+  row-gap: var(--s2);
+  align-items: center;
+  margin-top: var(--s6);
 }
 
 .masthead-photo {
-  flex: 0 0 180px;
-  width: 180px;
+  grid-area: photo;
+
+  figure {
+    margin: 0;
+  }
 }
 
 .masthead-img {
-  width: 180px;
-  height: 180px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: 8px;
-  display: block;
-}
-
-.masthead-body {
-  min-width: 0;
 }
 
 .masthead-name {
+  grid-area: name;
   font-size: 2.25rem;
   margin: 0;
+
+  .nickname {
+    color: var(--ink-muted);
+    font-size: 0.7em;
+  }
+}
+
+article#about > ol {
+  padding-left: 1.5rem;
+
+  li {
+    padding-left: var(--s1);
+
+    &::marker {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    + li {
+      margin-top: var(--s2);
+    }
+  }
 }
 
 .masthead-role {
-  font-size: 1.0625rem;
+  grid-area: role;
   color: var(--ink-muted);
-  margin: var(--s2) 0 0;
+  margin: 0;
+}
+
+.masthead-bio {
+  grid-area: bio;
+  font-size: 1rem;
+  line-height: 1.55;
+
+  p {
+    margin: 0;
+  }
 }
 
 .masthead-links {
+  grid-area: links;
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: var(--s4);
-  margin-top: var(--s4);
   font-size: 1.25rem;
 
   a {
@@ -116,37 +151,50 @@ pre {
 
 @media (max-width: 600px) {
   .masthead {
-    flex-direction: column;
-    gap: var(--s4);
+    grid-template-columns: min(26vw, 104px) minmax(0, 1fr);
+    grid-template-areas: "photo name" "photo role" "photo links" "bio bio";
+    column-gap: var(--s4);
+    row-gap: var(--s1);
+    margin-top: var(--s4);
   }
 
   .masthead-name {
-    font-size: 1.875rem;
+    align-self: end;
+    font-size: clamp(1.375rem, 6.6vw, 1.875rem);
+  }
+
+  .masthead-links {
+    align-self: start;
+    justify-content: flex-start;
+    gap: min(4vw, var(--s4));
+  }
+
+  .masthead-role {
+    font-size: 0.9375rem;
+  }
+
+  .masthead-bio {
+    margin-top: var(--s3);
+  }
+}
+
+@media (min-width: 601px) {
+  .entry-list.talks {
+    grid-template-columns: 7rem 1fr;
   }
 }
 
 .post > article > h2.section-head {
-  font-family: var(--font-serif);
-  font-size: 1.625rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  border-bottom: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  font-size: 1.6875rem;
+  border-bottom: 1px solid var(--rule);
   padding-bottom: var(--s2);
-  margin-top: var(--s8);
-  margin-bottom: var(--s4);
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-glow), var(--accent));
-    background-size: 200% 100%;
-    animation: gradient-flow 6s ease infinite;
-  }
+  margin: 2.5rem 0 var(--s4);
+  scroll-margin-top: 5rem;
 
   a {
     color: inherit;
@@ -154,7 +202,14 @@ pre {
 
     &:hover {
       color: var(--accent);
+      text-decoration: underline;
     }
+  }
+
+  a.view-all {
+    color: var(--accent);
+    font: 500 0.875rem var(--font-sans);
+    letter-spacing: 0;
   }
 }
 
@@ -348,6 +403,32 @@ p.direction-desc {
   .pub-entry {
     grid-template-columns: 100px 1fr;
     gap: var(--s4);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post > article > h2.section-head {
+    font-size: 1.5rem;
+    margin-top: var(--s6);
+  }
+
+  .navbar {
+    opacity: 1;
+  }
+
+  .navbar .navbar-nav .nav-item .nav-link {
+    width: fit-content;
+    margin-left: auto;
+    padding-block: var(--s2);
+  }
+
+  .pub-entry {
+    grid-template-columns: 1fr;
+    padding: var(--s2) 0;
+  }
+
+  .pub-thumb {
+    display: none;
   }
 }
 
@@ -604,7 +685,6 @@ html[data-theme="dark"] .pub-entry:hover {
     transition: none;
   }
 
-  .post > article > h2.section-head::after,
   .publications h2.bibliography::after {
     animation: none;
   }
